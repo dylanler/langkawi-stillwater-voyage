@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#103845" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" as="image" href="/clouds.webp" crossorigin />
+    <link rel="preload" as="image" href="/swells.webp" crossorigin />
+    <link rel="preload" as="image" href="/caustics.webp" crossorigin />
+    <link rel="preload" as="image" href="/limestone.webp" crossorigin />
+    <title>Stillwater: Langkawi &amp; Perhentian</title>
+    <style>
+      body {
+        margin: 0;
+        background: #174953;
+        overflow: hidden;
+      }
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        gap: 16px;
+        justify-items: center;
+        font:
+          28px Georgia,
+          serif;
+        color: #fff3ce;
+        background: radial-gradient(ellipse at center, #215969, #0a313e);
+        z-index: 5;
+      }
+      #loading img {
+        width: 62px;
+        animation: tide 2.6s ease-in-out infinite alternate;
+      }
+      @keyframes tide {
+        from {
+          transform: translateY(4px);
+          opacity: 0.63;
+        }
+        to {
+          transform: translateY(-3px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading" role="status"><img src="/mark.svg" alt="" />Stillwater</div>
+    <canvas id="voyage" aria-label="Stillwater sailing world"></canvas>
+    <div id="hud"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
